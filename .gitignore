@@ -1,2 +1,8 @@
 cookies.txt
 .wrangler/
+*.cookies
+*cookies*.txt
+.env
+.env.*
+*.pem
+*.key

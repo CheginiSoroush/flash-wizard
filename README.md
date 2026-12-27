@@ -18,13 +18,13 @@ Flash Wizard is a browser-based deployment tool for [Flash Panel](https://github
 ## ✨ How It Works
 
 ```
-Browser → Flash Wizard → Cloudflare API
-   ↓         ↓              ↓
- Token   (stays in      (your panel
- input   your browser)   gets deployed)
+Browser → Flash Wizard server → Cloudflare API
+   ↓              ↓                    ↓
+ Token     (passes through,     (your panel
+ input      not stored/logged)   gets deployed)
 ```
 
-**Security model:** Your API token never leaves your browser. All requests go directly from your browser to Cloudflare's API. No server stores your credentials.
+**Security model — please read:** Because Cloudflare's API does not accept direct cross-origin browser requests, your API token is sent **through this wizard's server** to reach Cloudflare. The server code (open source, `src/worker.js`) does not store or log your token — it only forwards the exact API calls the wizard needs — but you are still trusting the operator of the hosted instance while your token passes through. Your token is also embedded in the panel deployed to **your own** Cloudflare account, so the panel can manage itself. For maximum privacy, self-host the wizard (see *For Developers* below) or deploy Flash Panel manually, and use a token scoped to **Edit Cloudflare Workers** only.
 
 ## 🚀 Quick Start
 
@@ -40,7 +40,7 @@ Browser → Flash Wizard → Cloudflare API
 | | |
 |---|---|
 | 🪄 **60-second deploy** | Token → Domain → Done |
-| 🔒 **Token stays local** | Zero data collection |
+| 🔒 **Token not stored** | Passes through the wizard server to Cloudflare; never stored or logged (self-host for full privacy) |
 | 🌐 **Custom domain only** | No workers.dev exposure |
 | ⚠️ **Overwrite protection** | Warns before replacing existing workers |
 | 🇮🇷 **Persian RTL interface** | Built for Persian users |
