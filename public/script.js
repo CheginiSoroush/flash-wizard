@@ -41,10 +41,12 @@ async function cf(path, options = {}) {
     return data.result;
 }
 
-// ---------- تولیدکننده‌ها ----------
+// ---------- تولیدکننده‌ها (هویت پنل — آنتروپی بالا) ----------
+// UUID: ۱۲۲ بیت؛ رمز Trojan: ۱۵ بایت تصادفی = ۱۲۰ بیت (۲۰ کاراکتر base64 بدون padding)؛
+// مسیر مخفی: ۱۶ بایت تصادفی = ۱۲۸ بیت (۳۲ کاراکتر hex) — همه با CSPRNG مرورگر.
 const genUUID = () => crypto.randomUUID();
-const genPass = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(9))));
-const genPath = () => [...crypto.getRandomValues(new Uint8Array(6))]
+const genPass = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(15))));
+const genPath = () => [...crypto.getRandomValues(new Uint8Array(16))]
     .map(b => b.toString(16).padStart(2, '0')).join('');
 
 // ---------- گام ۱: توکن ----------
