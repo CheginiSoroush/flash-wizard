@@ -55,6 +55,8 @@ npm install
 npx wrangler deploy
 ```
 
+📄 **Deployment is manual** (no CI/CD in this repo) — step-by-step guide with verification checks: [DEPLOY.md](DEPLOY.md) · [🇮🇷 فارسی](DEPLOY_fa.md)
+
 ## 📖 Credits
 
 - **Panel:** [Flash Panel](https://github.com/CheginiSoroush/flash-panel)

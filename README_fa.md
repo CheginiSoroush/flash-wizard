@@ -57,6 +57,8 @@ npm install
 npx wrangler deploy
 ```
 
+📄 **دیپلوی دستی است** (ریپو CI/CD ندارد) — راهنمای گام‌به‌گام با چک‌لیست راستی‌آزمایی: [DEPLOY_fa.md](DEPLOY_fa.md) · [🇬🇧 English](DEPLOY.md)
+
 ## 📖 اعتبار
 
 | | |
