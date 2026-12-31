@@ -26,6 +26,13 @@ Browser → Flash Wizard server → Cloudflare API
 
 **Security model — please read:** Because Cloudflare's API does not accept direct cross-origin browser requests, your API token is sent **through this wizard's server** to reach Cloudflare. The server code (open source, `src/worker.js`) does not store or log your token — it only forwards the exact API calls the wizard needs — but you are still trusting the operator of the hosted instance while your token passes through. Your token is also embedded in the panel deployed to **your own** Cloudflare account, so the panel can manage itself. For maximum privacy, self-host the wizard (see *For Developers* below) or deploy Flash Panel manually, and use a token scoped to **Edit Cloudflare Workers** only.
 
+**How the proxy is constrained** (`src/worker.js`):
+
+- **Allowlist:** only the exact **8 method + path combinations** the wizard itself uses are forwarded (verify token, list accounts/zones/scripts, create KV, upload worker, attach domain, patch script settings); everything else is rejected with `403` before reaching Cloudflare.
+- **Same-origin only:** cross-origin requests are rejected with `403`; no CORS header is returned.
+- **Rate limit:** 60 requests/minute per IP (in-memory, per-isolate — an abuse brake, not a guaranteed global limit), then `429`.
+- **No storage, no logging:** the worker keeps no copy of your token and has no logging of it; the `Authorization` header is passed only to `api.cloudflare.com`.
+
 ## 🚀 Quick Start
 
 1. Open **[Flash Wizard](https://flash-wizard.imsoroush.workers.dev/)**
@@ -45,6 +52,9 @@ Browser → Flash Wizard server → Cloudflare API
 | ⚠️ **Overwrite protection** | Warns before replacing existing workers |
 | 🇮🇷 **Persian RTL interface** | Built for Persian users |
 | 🔐 **Secure by default** | workers.dev route auto-disabled |
+| 🛡️ **Constrained proxy** | Only 8 allowlisted API calls, same-origin only, 60 req/min per IP |
+| 🎲 **Strong panel identity** | Trojan password 120 bits, secret path 128 bits (CSPRNG) |
+| ✅ **E2E-tested** | Full wizard run + routing/security suite — 15/15 tests |
 
 ## 🛠️ For Developers
 
@@ -55,10 +65,12 @@ npm install
 npx wrangler deploy
 ```
 
+🧪 **Tests:** `node --test test/identity-entropy.test.mjs test/worker-routing.test.mjs test/wizard-flow.test.mjs` — a full end-to-end wizard run against a mocked Cloudflare API (runtime-generated test token, never printed or committed), plus proxy allowlist / same-origin / rate-limit and identity-entropy suites. 15/15 passing.
+
 📄 **Deployment is manual** (no CI/CD in this repo) — step-by-step guide with verification checks: [DEPLOY.md](DEPLOY.md) · [🇮🇷 فارسی](DEPLOY_fa.md)
 
 ## 📖 Credits
 
 - **Panel:** [Flash Panel](https://github.com/CheginiSoroush/flash-panel)
 - **Original project:** [BPB-Worker-Panel](https://github.com/bia-pain-bache/BPB-Worker-Panel)
-- **License:** GPL-3.0
+- **License:** [GPL-3.0](LICENSE)
